@@ -240,10 +240,10 @@ public class SchemaChanger: CustomStringConvertible {
     }
 
     private func doTheTableDance(table: String, operation: Operation) throws {
-        try connection.transaction {
-            try disableRefIntegrity {
+        try disableRefIntegrity {
+            try connection.transaction {
                 let tempTable = "\(SchemaChanger.tempPrefix)\(table)"
-                try moveTable(from: table, to: tempTable, options: [.temp], operation: operation)
+                try moveTable(from: table, to: tempTable, operation: operation)
                 try rename(table: tempTable, to: table)
                 let foreignKeyErrors = try connection.foreignKeyCheck()
                 if foreignKeyErrors.count > 0 {
